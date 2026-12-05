@@ -33,3 +33,47 @@ URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pic
 URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/d4-send-checks.png
 
 ![Before sending, the layer checks through Herdr's status that it has the right agent, in the same session, and that the agent is idle. If not, it waits or cancels. A message is then pasted in one block. A clear or compact command first gets one screen read: if a menu is in the way it is cancelled, otherwise it is typed in one go.](https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/d4-send-checks.png)
+
+## Part 2: Surviving a Reboot
+
+### `part2-d1-reboot-layer-stack.png`
+
+URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d1-reboot-layer-stack.png
+
+![Four stacked layers after a reboot: you start the resume and approve the plan; the orchestrator works out which agent, conversation, model and effort belonged in each pane and proposes bringing it back; Herdr shows the panes again with a fresh shell in each; Claude Code and Codex stay gone until they're relaunched with your approval.](https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d1-reboot-layer-stack.png)
+
+### `part2-d3-hook-writes-ledger-row.png`
+
+URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d3-hook-writes-ledger-row.png
+
+![A session starts in a pane: fresh, resumed, cleared or compacted. The agent runs the hook and hands it the session ID and how the session started. The hook adds the pane's terminal ID from Herdr and the agent's process ID, and writes one new row to the ledger.](https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d3-hook-writes-ledger-row.png)
+
+### `part2-d4-snapshot-document.png`
+
+URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d4-snapshot-document.png
+
+![A snapshot shown as one document taken at 10:45, with one entry per terminal: Claude Code idle in content pane 1, its session found by ledger row, with recorded settings; Codex working in content pane 3, found by launch arguments, with an unknown model held for review; and a new shell in android pane 2, with the lost Claude Code session carried forward.](https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d4-snapshot-document.png)
+
+### `part2-d5-session-lookup.png`
+
+URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d5-session-lookup.png
+
+![Three checks in order. If the pane's newest ledger row matches the running agent, use it. If not, and the launch arguments name a conversation to resume, use that. Otherwise take the most recent conversation of the same kind of agent in the same folder, mark it inferred, and ask me before using it.](https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d5-session-lookup.png)
+
+### `part2-d6-planned-shutdown.png`
+
+URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d6-planned-shutdown.png
+
+![The planned shutdown routine: take a snapshot, ask working agents to stop safely, and wait up to five minutes, where a prompt waiting for an answer counts as not ready. If all are ready, write a final snapshot and marker, then restart. If not, report who and write nothing, and I choose to wait longer, take the quick path that writes the snapshot and marker anyway, or cancel.](https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d6-planned-shutdown.png)
+
+### `part2-d7-planned-or-crash.png`
+
+URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d7-planned-or-crash.png
+
+![On restart, no shutdown marker means a crash. A marker with a new session started since also means a crash. A marker with no new sessions means a planned restart, and the agents come back quietly. After a crash, resumed agents get the post-crash note.](https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d7-planned-or-crash.png)
+
+### `part2-d8-recovery-sequence.png`
+
+URL: https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d8-recovery-sequence.png
+
+![Recovery in eight steps: I start it; the coordinator comes back first; it shows me a plan for every pane; I approve it; agents are reopened, started fresh or held; each reopened agent is checked for the right conversation; leads are reconnected to their routing names; and only after a crash, resumed agents get the post-crash note. Steps 7 and 8 stay in that order because the note makes a lead busy.](https://raw.githubusercontent.com/AnilDeshpande/codetutor_articles/main/pics/herdr-agent-orchestration/part2-d8-recovery-sequence.png)
